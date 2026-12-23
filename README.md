@@ -21,8 +21,8 @@ Nginx + certbot!
                     --non-interactive \
                     --agree-tos \
                     --preferred-challenges http \
-                    -w /var/www/certbot/ \
                     --email $EMAIL \
+                    -w /var/www/certbot/ \
                     -d $DOMAIN
 
 3. Verify newly created dirs (certs stored in `live`)

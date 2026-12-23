@@ -5,7 +5,7 @@ while :; do
     now=$(date +"%d/%m/%y %T")
     logPrefix="$now [CERT RENEW]"
     # get the current certificate expiry
-    expiry=$(openssl x509 -enddate -noout < /etc/letsencrypt/live/my.domain.com/fullchain.pem)
+    expiry=$(openssl x509 -enddate -noout < /etc/letsencrypt/live/unknown.earth/fullchain.pem)
     # check if there was a problem in getting the expiry
     if [[ $? -ne 0 ]]; then
         echo "$logPrefix failed to get certificate expiry: $expiry"
