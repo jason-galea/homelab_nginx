@@ -1,5 +1,4 @@
-FROM certbot/certbot:v1.27.0
-
+FROM certbot/certbot
 COPY certbot/renew/cert-renew-crontab /etc/crontabs
 
 # load crontab file
