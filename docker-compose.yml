@@ -13,8 +13,9 @@ services:
       ### Auto reload nginx when new certs are created (by certrenew)
       - ./nginx/autoreload.sh:/docker-entrypoint.d/autoreload.sh:ro
       ### (The actual nginx config)
-      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
-      - ./nginx/proxy.conf:/etc/nginx/conf.d/proxy.conf
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      # - ./nginx/proxy.conf:/etc/nginx/conf.d/proxy.conf
+      - ./nginx/conf_d/:/etc/nginx/conf.d/:ro
     restart: always
 
   certrenew:
