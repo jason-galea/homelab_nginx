@@ -1,14 +1,32 @@
 # homelab_nginx
-Repo containing local Nginx configuration, to be run via Portainer
+Nginx config!
 
 ## Steps
 
-1. Generate initial certs. This launches an internet-available certbot container on port 80, so the domain can be verified.
+1. Prepare your target environment, with port 80 exposed
 
-        docker run --rm -it \
+2. Generate initial certs (internet facing to verify domain)
+
+        docker run -it --rm \
             -p 80:80 \
-            -v
+            -v "./certbot/conf/:/etc/letsencrypt/" \
+            -v "./certbot/www/:/var/www/certbot/" \
+            certbot/certbot \
+                certonly
+                    --standalone \
+                    --non-interactive \
+                    --email YOUR_EMAIL_HERE \
+                    --agree-tos \
+                    --preferred-challenges http \
+                    -w /var/www/certbot/
+                    -d YOUR_DOMAIN_HERE \
+                    --dry-run
 
-2. asd
+3. ???
 
-        asd
+        pass
+
+## Links
+
+- https://cycloss.hashnode.dev/setting-up-free-auto-renewing-tlsssl-certificates-with-docker-docker-compose-certbot-cron-and-nginx
+- https://github.com/cycloss/tls-auto-renew
