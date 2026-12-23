@@ -19,6 +19,7 @@ services:
 
   certrenew:
     container_name: certrenew
+    ### TODO cron without building new image
     build:
       context: .
       dockerfile: ./certbot/renew/Dockerfile
