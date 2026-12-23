@@ -6,5 +6,5 @@ services:
       - 80:80/tcp
     volumes:
       - ./conf/nginx.conf:/etc/nginx/nginx.conf
-      - ./conf/galea_lan_proxy.conf:/etc/nginx/conf.d/galea_lan_proxy.conf
+      - ./conf/proxy.conf:/etc/nginx/conf.d/proxy.conf
     restart: always
