@@ -21,9 +21,27 @@ Nginx + certbot!
                     --non-interactive \
                     --agree-tos \
                     --preferred-challenges http \
+                    --expand \
                     --email $EMAIL \
                     -w /var/www/certbot/ \
-                    -d $DOMAIN
+                    -d $DOMAIN \
+                    -d opnsense.$DOMAIN \
+                    -d prox.$DOMAIN \
+                    -d pihole.$DOMAIN \
+                    -d unifi.$DOMAIN \
+                    -d jenkins.$DOMAIN \
+                    -d qbittorrent.$DOMAIN \
+                    -d jackett.$DOMAIN \
+                    -d radarr.$DOMAIN \
+                    -d sonarr.$DOMAIN \
+                    -d lidarr.$DOMAIN \
+                    -d bazarr.$DOMAIN \
+                    -d jellyfin.$DOMAIN \
+                    -d bookstack.$DOMAIN \
+                    -d wekan.$DOMAIN \
+                    -d scraper.$DOMAIN \
+                    -d crystalline.$DOMAIN \
+                    -d immich.$DOMAIN
 
 3. Verify newly created dirs (certs stored in `live`)
 
