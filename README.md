@@ -53,7 +53,9 @@ Nginx + certbot!
         drwxr-xr-x 2 4.0K Dec 23 21:29 renewal
         drwxr-xr-x 5 4.0K Dec 23 21:21 renewal-hooks
 
-4. Start docker compose as you would normally
+4. Start!
+
+        docker compose up -d
 
 
 
